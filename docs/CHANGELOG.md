@@ -29,3 +29,6 @@ Newest first. One line per change that affects what runs or how to use it. Updat
 
 ## 2026-11-28 — Falco
 - Falco 0.45.2 (chart 9.2.2) on all 3 nodes via Argo CD (`clusters/lab/apps/15-falco.yaml`): modern eBPF, JSON alerts at Notice and above, 128 Mi per node. Test: `scripts/falco-test.sh`.
+
+## 2026-11-29 — Windows VM (side tool)
+- `scripts/windows-vm.sh` + `docs/windows-vm.md`: create/view/start/stop/eject/delete a Windows VM on the lab host. ISO path is a setting, never in Git; delete keeps the ISO. Not part of the cluster.

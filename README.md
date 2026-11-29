@@ -4,7 +4,7 @@
 
 **Build process:** KVM/libvirt VMs (Terraform) → kubeadm (Ansible) → Argo CD. This is the only supported way to build the lab; the old MicroK8s notes are kept in `docs/microk8s.md` for reference only.
 
-**Docs:** [**Lab guide — every layer explained**](docs/lab-guide.md) · [Changelog](docs/CHANGELOG.md) · [Platform components (what / why / settings / AWS)](docs/components.md) · [Labs](labs/README.md) · [Civic Hub (Ask Canada)](apps/civic-hub/README.md) · [AWS plan](docs/aws.md) · Tracking: Homelab HQ (Google Sheet, CloudKanata Drive)
+**Docs:** [**Lab guide — every layer explained**](docs/lab-guide.md) · [Changelog](docs/CHANGELOG.md) · [Platform components (what / why / settings / AWS)](docs/components.md) · [Labs](labs/README.md) · [Civic Hub (Ask Canada)](apps/civic-hub/README.md) · [AWS plan](docs/aws.md) · [Windows VM (side tool)](docs/windows-vm.md) · Tracking: Homelab HQ (Google Sheet, CloudKanata Drive)
 
 One laptop, one Kubernetes cluster in VMs, three environments, everything rebuilt from this repo.
 Built so the **same app manifests move to AWS EKS later** — only the cluster layer changes.
@@ -59,6 +59,7 @@ bash scripts/bootstrap-argocd.sh
 | `bash scripts/versions.sh` | live versions of everything (paste into Homelab HQ) |
 | `for t in labs/*/tests/test.sh; do bash $t; done` | run every lab test (PASS/FAIL) |
 | `bash scripts/reset-lab.sh` | delete the 3 VMs + disks and start over |
+| `WIN_ISO=… bash scripts/windows-vm.sh create` | a Windows desktop VM beside the lab (not part of it; `docs/windows-vm.md`) |
 | PR to `main` | CI validates Terraform + every overlay; merge = Argo CD deploys |
 
 ## Promotion flow
