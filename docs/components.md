@@ -94,9 +94,9 @@ clicked together by hand — so the same design can be rebuilt on a laptop, on E
 **Settings:** chart 2.22.0 · controller `sealed-secrets-controller` in `kube-system` · kubeseal 0.41.2 on the desktop.
 **Must do:** back up the sealing key outside Git. **AWS:** External Secrets Operator + Secrets Manager.
 
-## Prometheus + Grafana (kube-prometheus-stack)  ·  `clusters/lab/optional/13-monitoring.yaml`
+## Prometheus + Grafana (kube-prometheus-stack)  ·  `clusters/lab/apps/13-monitoring.yaml` (on since 2026-11-30)
 **What:** metrics for every node, pod and app, dashboards, alerts. **Why:** you can't run prod without seeing it; same stack most clients run.
-**Settings:** chart 93.4.1 · 7-day retention on a 10 Gi volume · ~1 GB RAM · control-plane scrapers off (kubeadm binds them to localhost) · Grafana admin via SealedSecret · https://grafana.lab.local.
+**Settings:** chart 93.4.1 · 7-day retention on a 10 Gi volume · ~1 GB RAM · control-plane scrapers off (kubeadm binds them to localhost) · Grafana admin via SealedSecret · https://grafana.lab.local · email alerts via Alertmanager (Gmail SMTP, config in SealedSecret `alertmanager-email`, made by `scripts/setup-alert-email.sh`; Watchdog muted; resolved emails on).
 **AWS:** same chart on EKS, or Amazon Managed Prometheus/Grafana.
 
 ## Velero  ·  `clusters/lab/apps/14-velero.yaml` (on since 2026-11-27)

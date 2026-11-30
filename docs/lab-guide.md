@@ -519,6 +519,23 @@ Watch alerts with `kubectl -n falco logs ds/falco -f`, or run `bash scripts/falc
 
 **Client version:** "Admission policies stop bad workloads at the door; Falco is the security camera inside, and it tells me within seconds if someone opens a shell in a container."
 
+### 7. Monitoring and email alerts
+
+Falco tells you when something **suspicious** happens; monitoring tells you when something is **broken or running out**. kube-prometheus-stack runs Prometheus (collects numbers every 30 s from every node and pod), Grafana (dashboards at https://grafana.lab.local) and Alertmanager (turns firing rules into emails).
+
+Set up once: `bash scripts/setup-alert-email.sh` (asks TO, FROM and a Gmail App Password, hidden, then seals it) → `bash scripts/setup-monitoring.sh` (seals the Grafana admin password) → commit and push. Argo CD does the rest.
+
+| You want to | Do this |
+| --- | --- |
+| See the cluster | Grafana → Dashboards → Kubernetes / Compute Resources / Cluster |
+| See where node CPU goes | Grafana → Node Exporter / Nodes |
+| Send a test email | `kubectl -n monitoring exec alertmanager-monitoring-kube-prometheus-alertmanager-0 -c alertmanager -- amtool alert add HomelabTestEmail severity=warning --alertmanager.url=http://localhost:9093` |
+| Check why no email came | `kubectl -n monitoring logs alertmanager-monitoring-kube-prometheus-alertmanager-0 -c alertmanager \| grep -iE "error\|notify"` |
+
+Emails are grouped (one per problem, not fifty), a critical alert hides the matching warnings, and a "RESOLVED" email follows when it clears. The Watchdog alert fires on purpose to prove the pipeline is alive, so it never emails.
+
+**Client version:** "I don't wait for you to tell me the site is down. The cluster emails me first, and the dashboard shows why."
+
 ## CI/CD: from a commit to a running pod
 
 **CI** (GitHub Actions) tests and builds. **CD** (Argo CD) deploys.
