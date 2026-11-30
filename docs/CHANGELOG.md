@@ -32,3 +32,6 @@ Newest first. One line per change that affects what runs or how to use it. Updat
 
 ## 2026-11-29 — Windows VM (side tool)
 - `scripts/windows-vm.sh` + `docs/windows-vm.md`: create/view/start/stop/eject/delete a Windows VM on the lab host. ISO path is a setting, never in Git; delete keeps the ISO. Not part of the cluster.
+
+## 2026-11-30 — monitoring prep
+- Alertmanager reads its config from a SealedSecret (`alertmanager-email`); `scripts/setup-alert-email.sh` asks for the addresses and a Gmail App Password (hidden) and seals them. `setup-monitoring.sh` works in either order.

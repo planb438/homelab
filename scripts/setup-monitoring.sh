@@ -12,7 +12,9 @@ kubectl create secret generic grafana-admin -n monitoring \
   --from-literal=admin-user=admin --from-literal=admin-password="$PW" \
   --dry-run=client -o yaml | kubeseal -o yaml > "$OUT"
 grep -q "kind: SealedSecret" "$OUT" || { rm -f "$OUT"; echo "sealing failed"; exit 1; }
-sed -i 's|^resources: \[\]|resources:\n  - sealedsecret.yaml|' "$REPO_DIR/platform/monitoring/kustomization.yaml"
+K="$REPO_DIR/platform/monitoring/kustomization.yaml"
+grep -q "  - sealedsecret.yaml" "$K" || { if grep -q "^resources: \[\]" "$K"; then sed -i 's|^resources: \[\]|resources:\n  - sealedsecret.yaml|' "$K"; else sed -i 's|^resources:$|resources:\n  - sealedsecret.yaml|' "$K"; fi; }
+[ -f "$REPO_DIR/platform/monitoring/alertmanager-sealedsecret.yaml" ] || echo "Reminder: run scripts/setup-alert-email.sh too, or Alertmanager has no config to start with."
 cp "$REPO_DIR/clusters/lab/optional/13-monitoring.yaml" "$REPO_DIR/clusters/lab/apps/13-monitoring.yaml"
 echo "Monitoring enabled. Grafana: https://grafana.lab.local  user: admin  password: $PW"
 echo "Save the password in your password manager now. Add grafana.lab.local to /etc/hosts."

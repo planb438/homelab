@@ -40,6 +40,10 @@ spec:
                     resources: {requests: {storage: 10Gi}}
           alertmanager:
             alertmanagerSpec:
+              # Email settings (incl. the Gmail app password) live in a SealedSecret made by
+              # scripts/setup-alert-email.sh, never in Git as plain text.
+              useExistingSecret: true
+              configSecret: alertmanager-email
               resources:
                 requests: {cpu: 10m, memory: 32Mi}
                 limits: {memory: 128Mi}
