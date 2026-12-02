@@ -36,7 +36,7 @@ There is no root user: your Google account owns the project; tools get their own
 2. Project `ck-lab-planb438` linked to the trial billing; service account `terraform` (editor, projectIamAdmin,
    serviceAccountAdmin) used by impersonation. Needed `iamcredentials` and `cloudresourcemanager` APIs and a few
    minutes for IAM to spread.
-3. Terraform foundations (code ready, Dec 2; apply pending): state bucket `ck-lab-planb438-tfstate` (versioned, public access blocked), VPC `ck-lab`,
+3. Terraform foundations (applied Dec 2, 4 resources): state bucket `ck-lab-planb438-tfstate` (versioned, public access blocked), VPC `ck-lab`,
    subnet `gke-nodes` 10.20.0.0/24 with ranges `pods` 10.24.0.0/14 and `services` 10.28.0.0/20, Cloud NAT.
 
 ## Security notes

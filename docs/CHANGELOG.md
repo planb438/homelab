@@ -41,3 +41,4 @@ Newest first. One line per change that affects what runs or how to use it. Updat
 - Cloud side moves from AWS to Google Cloud: one zonal GKE Standard cluster planned (Toronto); laptop lab stays for control-plane practice.
 - `infra/gcp/bootstrap.sh` (Terraform state bucket, versioned, public access blocked) and `infra/gcp/network/` (VPC `ck-lab`, subnet `gke-nodes` with `pods`/`services` ranges, Cloud Router + NAT). Terraform uses impersonation of `terraform@ck-lab-planb438`, no key files.
 - New `docs/gcp.md` (why, on/off, AWS → Google Cloud, lessons, security notes).
+- Applied: state bucket created by `bootstrap.sh`; `terraform apply` in `infra/gcp/network` added 4 resources (network, subnet, router, NAT). Google provider v8.12.0.
