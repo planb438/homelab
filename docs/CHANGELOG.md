@@ -43,3 +43,4 @@ Newest first. One line per change that affects what runs or how to use it. Updat
 - New `docs/gcp.md` (why, on/off, AWS → Google Cloud, lessons, security notes).
 - Applied: state bucket created by `bootstrap.sh`; `terraform apply` in `infra/gcp/network` added 4 resources (network, subnet, router, NAT). Google provider v8.12.0.
 - Lesson 4 code: `infra/gcp/gke/` (zonal GKE Standard `ck-lab`, Dataplane V2, private nodes, DNS-based control plane endpoint with no public IP endpoint, Workload Identity, minimal node service account, spot pool of 2 x e2-standard-2). Provider pinned `~> 8.12`.
+- Applied: `infra/gcp/gke` added 5 resources; cluster `ck-lab` created in 8m18s, node pool `spot` in 1m3s. Warning to clean up: `remove_default_node_pool` is deprecated on GKE 1.36.4+.
