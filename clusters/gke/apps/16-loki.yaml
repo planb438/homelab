@@ -20,7 +20,7 @@ spec:
         serviceAccount:
           name: loki
           annotations:
-            iam.gke.io/gcp-service-account: loki@ck-lab-planb438.iam.gserviceaccount.com
+            iam.gke.io/gcp-service-account: loki-logs@ck-lab-planb438.iam.gserviceaccount.com
         loki:
           auth_enabled: false            # one tenant: the lab
           commonConfig:

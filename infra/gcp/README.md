@@ -8,7 +8,7 @@ this folder builds one zonal GKE cluster in Toronto. Full lessons: `docs/gcp.md`
 | `bootstrap.sh` | Terraform state bucket (one time, gcloud) | 3 |
 | `network/` | VPC `ck-lab`, subnet `gke-nodes` + pod/service ranges, Cloud Router + NAT | 3 |
 | `backup/` | Velero bucket `ck-lab-planb438-velero`, service account `velero`, Workload Identity link | 6 |
-| `logging/` | Loki bucket `ck-lab-planb438-loki` (8-day delete), service account `loki`, Workload Identity link | 8 |
+| `logging/` | Loki bucket `ck-lab-planb438-loki` (8-day delete), service account `loki-logs`, Workload Identity link | 8 |
 | `gke/` | Zonal GKE Standard cluster `ck-lab`, spot node pool, minimal node service account, DNS-based control plane endpoint | 4 |
 
 Project `ck-lab-planb438`, region `northamerica-northeast2`. Terraform logs in by impersonating

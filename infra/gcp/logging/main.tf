@@ -25,7 +25,7 @@ resource "google_storage_bucket" "loki" {
 
 # Loki's own Google identity: only this bucket.
 resource "google_service_account" "loki" {
-  account_id   = "loki"
+  account_id   = "loki-logs" # Google needs 6-30 characters
   display_name = "Loki (logs)"
 }
 
