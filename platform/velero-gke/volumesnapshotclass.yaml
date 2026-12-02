@@ -1,0 +1,10 @@
+# Lets Velero snapshot GKE persistent disks through the CSI driver.
+# Retain: the disk snapshot survives even if the VolumeSnapshot object is deleted.
+apiVersion: snapshot.storage.k8s.io/v1
+kind: VolumeSnapshotClass
+metadata:
+  name: pd-velero
+  labels:
+    velero.io/csi-volumesnapshot-class: "true"
+driver: pd.csi.storage.gke.io
+deletionPolicy: Retain
