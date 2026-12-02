@@ -53,7 +53,7 @@ There is no root user: your Google account owns the project; tools get their own
    `kubectl --context gke-lab -n argocd port-forward svc/argocd-server 8080:443`. Private nodes pull images and
    reach GitHub through Cloud NAT (first suspect for ImagePullBackOff).
 
-6. Backups and on/off (applied Dec 2: Velero Running, backup location Available): `infra/gcp/backup` (bucket `ck-lab-planb438-velero`, private, 35-day
+6. Backups and on/off (done Dec 2: Velero Running, backup location Available, restore test PASS - namespace restore-test with pod + ConfigMap backed up, deleted, restored; gke.sh on/status tested): `infra/gcp/backup` (bucket `ck-lab-planb438-velero`, private, 35-day
    delete rule; Google service account `velero` with only bucket roles; Workload Identity link to
    `velero/velero-server`); `clusters/gke/apps/14-velero.yaml` (Velero 1.18, GCP plugin, no key file, CSI disk
    snapshots via class `pd-velero`, nightly 07:30 UTC when nodes are on, 30 days); `scripts/gke.sh on|off [--backup]|status`.
