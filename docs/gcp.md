@@ -1,0 +1,45 @@
+# Google Cloud lab
+
+The cloud side of the lab moved from AWS to Google Cloud on Dec 2, 2026: one zonal GKE Standard cluster in Toronto,
+built with Terraform and fed by Argo CD from this repo. The laptop lab stays for control-plane and CKS practice.
+Code: `infra/gcp/`. The full illustrated guide is the "Google Cloud Lab Guide" doc (copy in the CloudKanata Google Drive).
+
+## Why
+- Kubernetes is the focus, not one cloud's catalogue. GKE's free tier covers one zonal cluster's management fee every month.
+- AWS costs kept closing the lab account; the laptop is at its RAM limit (18 GB, swapping).
+- Free trial: credit until March 3, 2027; it cannot bill until upgraded.
+
+## On and off
+- Off: `gcloud container clusters resize <cluster> --node-pool spot --num-nodes 0 --zone northamerica-northeast2-a`
+- On: same command with `--num-nodes 2`.
+- Velero backs up to a Cloud Storage bucket for a full rebuild (Lesson 6).
+- Before the trial ends: upgrade to keep the cluster, or back up and let it go.
+
+## AWS to Google Cloud
+| AWS | Google Cloud |
+| --- | --- |
+| Account | Project |
+| `aws` / `aws configure` | `gcloud` / `gcloud init` |
+| ~/.aws/credentials | `gcloud auth application-default login` |
+| IAM role for EC2 / IRSA | Service account / Workload Identity |
+| VPC (regional) | VPC (global), subnets regional |
+| Security group | Firewall rule (by network tag) |
+| NAT Gateway | Cloud Router + Cloud NAT |
+| S3 (+ DynamoDB lock) | Cloud Storage (locks state itself) |
+| EKS | GKE |
+
+Every service starts switched off: `gcloud services enable <api>` ("API not enabled" is the usual first error).
+There is no root user: your Google account owns the project; tools get their own service accounts.
+
+## Lessons
+1. gcloud CLI: Toronto defaults, application default login for Terraform.
+2. Project `ck-lab-planb438` linked to the trial billing; service account `terraform` (editor, projectIamAdmin,
+   serviceAccountAdmin) used by impersonation. Needed `iamcredentials` and `cloudresourcemanager` APIs and a few
+   minutes for IAM to spread.
+3. Terraform foundations (code ready, Dec 2; apply pending): state bucket `ck-lab-planb438-tfstate` (versioned, public access blocked), VPC `ck-lab`,
+   subnet `gke-nodes` 10.20.0.0/24 with ranges `pods` 10.24.0.0/14 and `services` 10.28.0.0/20, Cloud NAT.
+
+## Security notes
+- The default Compute Engine service account gets `roles/editor` on the project automatically. GKE nodes will use
+  their own minimal service account instead (Lesson 4).
+- No service-account key files anywhere: impersonation only.

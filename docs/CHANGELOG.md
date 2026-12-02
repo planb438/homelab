@@ -36,3 +36,8 @@ Newest first. One line per change that affects what runs or how to use it. Updat
 ## 2026-11-30 — monitoring prep
 - Alertmanager reads its config from a SealedSecret (`alertmanager-email`); `scripts/setup-alert-email.sh` asks for the addresses and a Gmail App Password (hidden) and seals them. `setup-monitoring.sh` works in either order.
 - Monitoring **on** (commit 99e28c4): kube-prometheus-stack 93.4.1 running (Prometheus, Alertmanager, Grafana, kube-state-metrics, node-exporter on all 3 nodes). All main pods landed on w2. Email alerts go to the digital-mentor Gmail through Gmail SMTP; test alert (`amtool alert add`) delivered. Watch: cp1 memory rose 75% → 90% after install (more API traffic from scraping), and kube-scheduler/controller-manager restarted once. Loki logs and the worker RAM bump stay on the to-do list.
+
+## 2026-12-02 — Google Cloud lab (Lesson 3 code)
+- Cloud side moves from AWS to Google Cloud: one zonal GKE Standard cluster planned (Toronto); laptop lab stays for control-plane practice.
+- `infra/gcp/bootstrap.sh` (Terraform state bucket, versioned, public access blocked) and `infra/gcp/network/` (VPC `ck-lab`, subnet `gke-nodes` with `pods`/`services` ranges, Cloud Router + NAT). Terraform uses impersonation of `terraform@ck-lab-planb438`, no key files.
+- New `docs/gcp.md` (why, on/off, AWS → Google Cloud, lessons, security notes).

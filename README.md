@@ -99,6 +99,11 @@ New app = add an `Ingress` with `ingressClassName: traefik` and a host, then add
 **Optional platform apps** (`clusters/lab/optional/`): monitoring (`bash scripts/setup-monitoring.sh`) and
 Velero backups to S3 (`bash scripts/aws-velero-bootstrap.sh <bucket> <region>` creates the bucket, IAM user and sealed key in one go). Each script seals its secret and enables the app. **Velero is on** since 2026-11-27 (bucket `cloudkanata-homelab-backups`, ca-central-1). **Monitoring is on** since 2026-11-30, with email alerts (`bash scripts/setup-alert-email.sh` first).
 
+## Cloud lab: Google Cloud (since 2026-12-02)
+The cloud side moved from AWS to Google Cloud: one zonal GKE Standard cluster in Toronto (`infra/gcp/`, guide in `docs/gcp.md`).
+The laptop lab stays for control-plane and CKS practice. GKE's free tier covers one zonal cluster's management fee;
+switch the cluster off by scaling its spot node pool to 0.
+
 ## Moving to AWS later
 See `docs/aws.md`. Keep `apps/` and `policies/` as they are; add `clusters/eks` and `infra/aws`
 (reuse your `EKS-Terraform-Lab` modules: VPC, EKS, IRSA, EBS CSI).
@@ -176,6 +181,7 @@ and thanks to this repo, moving it there is a new `clusters/eks` folder, not a r
 ## Changelog
 | Date | Change |
 |---|---|
+| 2026-12-02 | Google Cloud lab started: project `ck-lab-planb438`, Terraform service account (impersonation), `infra/gcp/` bootstrap + network, `docs/gcp.md` |
 | 2026-11-30 | Monitoring on: Prometheus, Grafana, Alertmanager email alerts (Gmail), test email delivered |
 | 2026-11-28 | Falco runtime security on all nodes (modern eBPF, JSON alerts, `scripts/falco-test.sh`) |
 | 2026-11-27 | Security pass (encryption at rest, audit log, kube-bench before/after); full rebuild from scratch tested (waits for VM boot and apt lock); Velero on AWS S3 with database dumps, restore tested; libvirt is the only build path (MicroK8s retired). Details: `docs/CHANGELOG.md` |
