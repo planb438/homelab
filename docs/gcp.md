@@ -61,6 +61,8 @@ There is no root user: your Google account owns the project; tools get their own
 7. Kyverno (code ready, Dec 2): firewall rule `ck-lab-cp-webhooks` lets the private control plane (172.16.0.0/28)
    reach webhooks on nodes (tcp:9443); `clusters/gke/apps/06-kyverno.yaml` (chart 3.10.*) and `07-policies.yaml`
    (shared `policies/kyverno`, now also checking `demo`), Audit first, then Enforce test in `demo`.
+   Kyverno 1.20 no longer runs `kyverno.io` ClusterPolicies ("legacy kyverno.io policies are no longer supported"),
+   so both policies were rewritten as CEL `ValidatingPolicy` (`policies.kyverno.io/v1`); the laptop is pinned to the same chart line.
 
 ## Security notes
 - The default Compute Engine service account gets `roles/editor` on the project automatically. GKE nodes will use
