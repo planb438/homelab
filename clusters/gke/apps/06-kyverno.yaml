@@ -1,0 +1,24 @@
+# Kyverno on GKE. Needs the control-plane -> node firewall rule on tcp:9443
+# (infra/gcp/gke, google_compute_firewall.control_plane_webhooks) because the nodes are private.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kyverno
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+  finalizers: [resources-finalizer.argocd.argoproj.io]
+spec:
+  project: default
+  source:
+    repoURL: https://kyverno.github.io/kyverno/
+    chart: kyverno
+    targetRevision: "3.10.*"   # Kyverno 1.20 line (supports Kubernetes 1.34-1.37); patches only
+    helm:
+      valuesObject: {}
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: kyverno
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    syncOptions: [CreateNamespace=true, ServerSideApply=true]

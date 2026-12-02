@@ -58,6 +58,10 @@ There is no root user: your Google account owns the project; tools get their own
    `velero/velero-server`); `clusters/gke/apps/14-velero.yaml` (Velero 1.18, GCP plugin, no key file, CSI disk
    snapshots via class `pd-velero`, nightly 07:30 UTC when nodes are on, 30 days); `scripts/gke.sh on|off [--backup]|status`.
 
+7. Kyverno (code ready, Dec 2): firewall rule `ck-lab-cp-webhooks` lets the private control plane (172.16.0.0/28)
+   reach webhooks on nodes (tcp:9443); `clusters/gke/apps/06-kyverno.yaml` (chart 3.10.*) and `07-policies.yaml`
+   (shared `policies/kyverno`, now also checking `demo`), Audit first, then Enforce test in `demo`.
+
 ## Security notes
 - The default Compute Engine service account gets `roles/editor` on the project automatically. GKE nodes will use
   their own minimal service account instead (Lesson 4).

@@ -13,5 +13,7 @@ Sealed Secrets on GKE will have its own key (laptop sealed secrets don't decrypt
 
 | App | What | Namespace |
 | --- | --- | --- |
+| `06-kyverno.yaml` | Kyverno 1.20 line (chart 3.10.*) | kyverno |
+| `07-policies.yaml` | `policies/kyverno` (disallow-privileged, require-requests-limits), Audit | kyverno |
 | `10-podinfo.yaml` | podinfo from `apps/podinfo/base` (no Ingress) | demo |
 | `14-velero.yaml` | Velero, GCP plugin, Workload Identity, CSI snapshots, nightly 2:30 AM, 30 days | velero |

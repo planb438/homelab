@@ -11,7 +11,7 @@ spec:
         any:
           - resources:
               kinds: [Pod]
-              namespaces: [dev, stage, prod]
+              namespaces: [dev, stage, prod, demo]   # demo = GKE
       validate:
         message: "Privileged containers are not allowed."
         pattern:

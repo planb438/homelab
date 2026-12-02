@@ -13,7 +13,7 @@ spec:
         any:
           - resources:
               kinds: [Pod]
-              namespaces: [dev, stage, prod]
+              namespaces: [dev, stage, prod, demo]   # demo = GKE
       validate:
         message: "Set resources.requests.cpu, resources.requests.memory and resources.limits.memory."
         pattern:

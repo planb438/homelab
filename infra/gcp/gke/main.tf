@@ -151,3 +151,22 @@ resource "google_container_node_pool" "spot" {
     ignore_changes = [node_count]
   }
 }
+
+# --- Firewall: let the private control plane reach admission webhooks -----------
+# Private clusters only allow the control plane to reach nodes on 443 and 10250.
+# Webhooks listen on other ports (Kyverno 9443); without this rule, every webhook call
+# times out. Add ports here as more webhook tools arrive (cert-manager, ...).
+resource "google_compute_firewall" "control_plane_webhooks" {
+  name        = "${var.cluster_name}-cp-webhooks"
+  network     = data.google_compute_network.lab.id
+  direction   = "INGRESS"
+  description = "Private GKE control plane -> admission webhooks on nodes (Kyverno 9443)"
+
+  source_ranges           = [google_container_cluster.lab.private_cluster_config[0].master_ipv4_cidr_block]
+  target_service_accounts = [google_service_account.nodes.email]
+
+  allow {
+    protocol = "tcp"
+    ports    = ["9443"]
+  }
+}
