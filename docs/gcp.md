@@ -39,6 +39,14 @@ There is no root user: your Google account owns the project; tools get their own
 3. Terraform foundations (applied Dec 2, 4 resources): state bucket `ck-lab-planb438-tfstate` (versioned, public access blocked), VPC `ck-lab`,
    subnet `gke-nodes` 10.20.0.0/24 with ranges `pods` 10.24.0.0/14 and `services` 10.28.0.0/20, Cloud NAT.
 
+4. GKE cluster (code ready, Dec 2): zonal Standard `ck-lab` in northamerica-northeast2-a, Regular channel,
+   VPC-native on `pods`/`services`, Dataplane V2, private nodes, no public IP endpoint, DNS-based endpoint
+   (IAM-gated, works from any network), Workload Identity, node pool `spot` (2 x e2-standard-2, 30 GB pd-balanced,
+   COS, Shielded, GKE metadata server), node service account `gke-nodes` with only
+   `container.defaultNodeServiceAccount` + `artifactregistry.reader`, Cloud Logging/Monitoring for system components
+   only, managed Prometheus off, deletion protection off (lab). Connect:
+   `gcloud container clusters get-credentials ck-lab --zone northamerica-northeast2-a --dns-endpoint`.
+
 ## Security notes
 - The default Compute Engine service account gets `roles/editor` on the project automatically. GKE nodes will use
   their own minimal service account instead (Lesson 4).

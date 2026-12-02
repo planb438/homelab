@@ -42,3 +42,4 @@ Newest first. One line per change that affects what runs or how to use it. Updat
 - `infra/gcp/bootstrap.sh` (Terraform state bucket, versioned, public access blocked) and `infra/gcp/network/` (VPC `ck-lab`, subnet `gke-nodes` with `pods`/`services` ranges, Cloud Router + NAT). Terraform uses impersonation of `terraform@ck-lab-planb438`, no key files.
 - New `docs/gcp.md` (why, on/off, AWS → Google Cloud, lessons, security notes).
 - Applied: state bucket created by `bootstrap.sh`; `terraform apply` in `infra/gcp/network` added 4 resources (network, subnet, router, NAT). Google provider v8.12.0.
+- Lesson 4 code: `infra/gcp/gke/` (zonal GKE Standard `ck-lab`, Dataplane V2, private nodes, DNS-based control plane endpoint with no public IP endpoint, Workload Identity, minimal node service account, spot pool of 2 x e2-standard-2). Provider pinned `~> 8.12`.
