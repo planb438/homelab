@@ -47,6 +47,12 @@ There is no root user: your Google account owns the project; tools get their own
    only, managed Prometheus off, deletion protection off (lab). Connect:
    `gcloud container clusters get-credentials ck-lab --zone northamerica-northeast2-a --dns-endpoint`.
 
+5. GitOps on GKE (code ready, Dec 2): `bash scripts/bootstrap-argocd.sh gke` installs Argo CD on context `gke-lab`
+   and applies `clusters/gke/root.yaml` (`root-gke`), which deploys `clusters/gke/apps/` (first app: podinfo base
+   into namespace `demo`). No load balancer: Argo CD UI by
+   `kubectl --context gke-lab -n argocd port-forward svc/argocd-server 8080:443`. Private nodes pull images and
+   reach GitHub through Cloud NAT (first suspect for ImagePullBackOff).
+
 ## Security notes
 - The default Compute Engine service account gets `roles/editor` on the project automatically. GKE nodes will use
   their own minimal service account instead (Lesson 4).

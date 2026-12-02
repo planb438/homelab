@@ -1,0 +1,16 @@
+# GKE cluster (ck-lab)
+
+Argo CD app-of-apps for the Google Cloud cluster. `root.yaml` (app `root-gke`) manages everything in `apps/`.
+Bootstrap once: `bash scripts/bootstrap-argocd.sh gke` (kube context `gke-lab`).
+
+Not needed on GKE (the laptop has them in `clusters/lab/apps`):
+- local-path storage: GKE has the `standard-rwo` StorageClass (persistent disks)
+- MetalLB: GKE has cloud load balancers
+- metrics-server: built in
+
+No load balancer yet (about $18/month each): use `kubectl port-forward`; public access later via Cloudflare Tunnel.
+Sealed Secrets on GKE will have its own key (laptop sealed secrets don't decrypt here) - decided in a later lesson.
+
+| App | What | Namespace |
+| --- | --- | --- |
+| `10-podinfo.yaml` | podinfo from `apps/podinfo/base` (no Ingress) | demo |

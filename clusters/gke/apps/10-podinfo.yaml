@@ -1,0 +1,21 @@
+# First app on GKE: podinfo from the shared base (no Ingress, so no load balancer cost).
+# Proves the Git -> Argo CD -> GKE flow. Reach it with:
+#   kubectl --context gke-lab -n demo port-forward svc/podinfo 9898:80
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: podinfo-gke
+  namespace: argocd
+  finalizers: [resources-finalizer.argocd.argoproj.io]
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/planb438/homelab.git
+    targetRevision: HEAD
+    path: apps/podinfo/base
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: demo
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    syncOptions: [CreateNamespace=true]

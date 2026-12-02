@@ -1,0 +1,20 @@
+# App of apps for the GKE cluster: everything under clusters/gke/apps is managed by Argo CD.
+# Applied once by: bash scripts/bootstrap-argocd.sh gke
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: root-gke
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/planb438/homelab.git
+    targetRevision: HEAD
+    path: clusters/gke/apps
+    directory:
+      recurse: true
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: argocd
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
