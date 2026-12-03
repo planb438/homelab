@@ -15,6 +15,13 @@ Code: `infra/gcp/`. The full illustrated guide is the "Google Cloud Lab Guide" d
 - Velero backs up to a Cloud Storage bucket for a full rebuild (Lesson 6).
 - Before the trial ends: upgrade to keep the cluster, or back up and let it go.
 
+## Two labs, two jobs (Dec 2, 2026)
+- GKE is the main lab: platform, app copies, demos, monitoring and email alerts.
+- The laptop is the test bench: powered on when needed for CKS/CKA practice, control-plane breakage and trying risky
+  upgrades first. Monitoring, Velero and the dev/stage/prod apps are parked in `clusters/lab/optional/`; VM sizes unchanged.
+- Same Git repo and the same Sealed Secrets key on both, so anything sealed opens on either cluster.
+- Moving app data between them needs Velero file-system backup (Kopia); GKE disk snapshots only restore inside Google Cloud.
+
 ## AWS to Google Cloud
 | AWS | Google Cloud |
 | --- | --- |
