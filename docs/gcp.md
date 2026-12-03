@@ -75,7 +75,7 @@ There is no root user: your Google account owns the project; tools get their own
    JSON alerts Notice+, 128 Mi per node, no rule auto-updates); alerts reach Loki through Alloy
    (`{namespace="falco"}` in Grafana). Test: `KUBE_CONTEXT=gke-lab bash scripts/falco-test.sh`.
 
-10. Secrets (code ready, Dec 2): Sealed Secrets on GKE with the SAME key as the laptop, chosen for portability
+10. Secrets (done, Dec 2; verified: laptop-sealed secret opened on GKE, test email delivered): Sealed Secrets on GKE with the SAME key as the laptop, chosen for portability
    (seal once, open on any cluster or cloud, works offline). `clusters/gke/apps/09-sealed-secrets.yaml` (chart 2.22.0);
    `scripts/sealed-secrets-key.sh restore gke-lab` loads `~/homelab-keys/sealed-secrets-key.yaml` and removes the key
    GKE made by itself; `backup <context>` saves a cluster's key. Email alerts: `platform/monitoring-gke/` holds a copy
