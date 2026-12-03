@@ -12,7 +12,7 @@ kubectl -n falco-test wait --for=condition=Ready pod/bait --timeout=90s >/dev/nu
 NODE=$(kubectl -n falco-test get pod bait -o jsonpath='{.spec.nodeName}')
 echo "== doing suspicious things in pod bait on $NODE"
 kubectl -n falco-test exec bait -- sh -c 'cat /etc/shadow >/dev/null 2>&1; echo hi > /etc/evil' || true
-kubectl -n falco-test exec -it bait -- sh -c 'exit' </dev/null || true
+kubectl -n falco-test exec -i bait -- sh -c 'exit' </dev/null || true   # no TTY here, so the 'Terminal shell' rule may not fire; run 'kubectl exec -it' yourself to see it
 sleep 5
 FPOD=$(kubectl -n falco get pod -l app.kubernetes.io/name=falco --field-selector spec.nodeName="$NODE" -o name | head -1)
 echo "== Falco alerts from $FPOD (last 2 min)"
@@ -21,5 +21,5 @@ kubectl -n falco logs "$FPOD" -c falco --since=2m | grep -E '"rule"' | grep -i '
 for l in sys.stdin:
     try: j=json.loads(l[l.index("{"):])
     except Exception: continue
-    print(f"{j.get(\"priority\",\"\"):8} {j.get(\"rule\",\"\")}")' || echo "(no alerts yet: wait 30 s and re-run)"
+    print("%-8s %s" % (j.get("priority",""), j.get("rule","")))' || echo "(no alerts yet: wait 30 s and re-run)"
 kubectl delete ns falco-test --wait=false >/dev/null
