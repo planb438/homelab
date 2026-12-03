@@ -71,6 +71,10 @@ There is no root user: your Google account owns the project; tools get their own
    at grafana-community, 12.*, Monolithic, GCS, 7 days), `17-alloy.yaml` (one pod: pod logs + events).
    Grafana: `kubectl --context gke-lab -n monitoring port-forward svc/monitoring-grafana 3000:80`.
 
+9. Falco (code ready, Dec 2): `clusters/gke/apps/15-falco.yaml`, same settings as the laptop (chart 9.2.2, modern eBPF,
+   JSON alerts Notice+, 128 Mi per node, no rule auto-updates); alerts reach Loki through Alloy
+   (`{namespace="falco"}` in Grafana). Test: `KUBE_CONTEXT=gke-lab bash scripts/falco-test.sh`.
+
 ## Security notes
 - The default Compute Engine service account gets `roles/editor` on the project automatically. GKE nodes will use
   their own minimal service account instead (Lesson 4).

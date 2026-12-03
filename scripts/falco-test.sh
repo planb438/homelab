@@ -1,6 +1,10 @@
 #!/usr/bin/env bash
 # Prove Falco works: open a shell in a throwaway pod and read /etc/shadow, then show the alerts Falco raised.
+#   bash scripts/falco-test.sh                          -> current kube context (laptop)
+#   KUBE_CONTEXT=gke-lab bash scripts/falco-test.sh     -> GKE
 set -euo pipefail
+kubectl() { if [ -n "${KUBE_CONTEXT:-}" ]; then command kubectl --context "$KUBE_CONTEXT" "$@"; else command kubectl "$@"; fi; }
+echo "== cluster: ${KUBE_CONTEXT:-$(command kubectl config current-context)}"
 kubectl -n falco rollout status ds/falco --timeout=180s
 kubectl create ns falco-test --dry-run=client -o yaml | kubectl apply -f - >/dev/null
 kubectl -n falco-test run bait --image=busybox --restart=Never -- sleep 600 >/dev/null 2>&1 || true
