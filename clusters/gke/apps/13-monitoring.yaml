@@ -1,7 +1,8 @@
 # Prometheus + Grafana + Alertmanager on GKE (same chart as the laptop).
 # GKE runs the control plane, so etcd / scheduler / controller-manager scrapers are off;
 # Dataplane V2 has no kube-proxy; GKE uses kube-dns, not CoreDNS.
-# Email alerts come later with secrets (Sealed Secrets or Secret Manager); for now Alertmanager sends nowhere.
+# Email alerts: Alertmanager reads its config from SealedSecret alertmanager-email (platform/monitoring-gke),
+# sealed with the shared key, the same as the laptop.
 # Grafana: kubectl --context gke-lab -n monitoring port-forward svc/monitoring-grafana 3000:80
 apiVersion: argoproj.io/v1alpha1
 kind: Application
@@ -13,8 +14,8 @@ metadata:
   finalizers: [resources-finalizer.argocd.argoproj.io]
 spec:
   project: default
-  source:
-    repoURL: https://prometheus-community.github.io/helm-charts
+  sources:
+  - repoURL: https://prometheus-community.github.io/helm-charts
     chart: kube-prometheus-stack
     targetRevision: 93.4.1
     helm:
@@ -42,6 +43,8 @@ spec:
                     requests: {storage: 10Gi}
         alertmanager:
           alertmanagerSpec:
+            useExistingSecret: true
+            configSecret: alertmanager-email
             resources:
               requests: {cpu: 10m, memory: 64Mi}
               limits: {memory: 128Mi}
@@ -55,6 +58,9 @@ spec:
           resources:
             requests: {cpu: 50m, memory: 192Mi}
             limits: {memory: 384Mi}
+  - repoURL: https://github.com/planb438/homelab.git
+    targetRevision: HEAD
+    path: platform/monitoring-gke
   destination:
     server: https://kubernetes.default.svc
     namespace: monitoring
