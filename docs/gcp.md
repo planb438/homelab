@@ -89,7 +89,7 @@ There is no root user: your Google account owns the project; tools get their own
    of the laptop's `alertmanager-email` SealedSecret; GKE Alertmanager uses `useExistingSecret`. Trade-off: one key
    opens every cluster's secrets, so it lives only in the password manager and `~/homelab-keys`, never in Git.
 
-11. HTTPS without a public IP (code ready, Dec 3): Cloudflare Tunnel on `cloudkanata.ca`. Browser -> Cloudflare
+11. HTTPS without a public IP (done, Dec 3; verified: podinfo public, Argo CD + Grafana behind Cloudflare Access): Cloudflare Tunnel on `cloudkanata.ca`. Browser -> Cloudflare
    (public TLS + Access login) -> tunnel <- `cloudflared` (2 pods, dial OUT through Cloud NAT) -> Traefik (ClusterIP,
    no load balancer) -> app. cert-manager + the same `lab-ca` issuer sign `*.cloudkanata.ca` for the hop
    cloudflared -> Traefik. NetworkPolicy: only cloudflared reaches Traefik. Hostnames are one level deep
