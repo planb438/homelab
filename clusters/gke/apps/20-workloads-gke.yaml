@@ -1,7 +1,7 @@
 # Apps on GKE (Lesson 12). Unlike the laptop's 10-workloads (every apps/*/overlays/*), this LISTS what runs here,
 # so nothing lands on GKE by accident (ParkingClub stays out while it is paused).
 # Each entry deploys apps/<app>/gke/<env>: the laptop overlay + a Traefik IngressRoute on *.cloudkanata.ca.
-# Phase A: podinfo dev/stage/prod + the CloudKanata and ACB site copies. Add a line to add an app.
+# Phase A: podinfo dev/stage/prod + the CloudKanata and ACB site copies. Phase B: the other 3 site copies. Add a line to add an app.
 apiVersion: argoproj.io/v1alpha1
 kind: ApplicationSet
 metadata:
@@ -18,6 +18,10 @@ spec:
           - {app: podinfo, env: prod}
           - {app: site-cloudkanata, env: dev}
           - {app: site-acb, env: dev}
+          # Phase B
+          - {app: site-askauthority, env: dev}
+          - {app: site-askcanada, env: dev}
+          - {app: site-hub, env: dev}
   template:
     metadata:
       name: '{{.app}}-{{.env}}-gke'

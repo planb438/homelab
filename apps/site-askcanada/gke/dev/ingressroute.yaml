@@ -1,0 +1,12 @@
+apiVersion: traefik.io/v1alpha1
+kind: IngressRoute
+metadata:
+  name: ask-sitekit
+spec:
+  entryPoints: [websecure]
+  routes:
+    - match: Host(`ask-dev-gke.cloudkanata.ca`)
+      kind: Rule
+      services:
+        - {name: ask-sitekit-web, port: 80}
+  tls: {}   # Traefik's default *.cloudkanata.ca certificate (platform/ingress-gke)
