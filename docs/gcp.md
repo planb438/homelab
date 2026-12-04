@@ -108,6 +108,11 @@ There is no root user: your Google account owns the project; tools get their own
    Access). One tunnel route per hostname in the Cloudflare dashboard. Phase B (other sites) only if CPU allows:
    check `kubectl describe nodes | grep -A6 "Allocated resources"`.
 
+   Phase B (done, Dec 4): Ask Authority, Ask Canada and hub copies live (`aa-dev-gke`, `ask-dev-gke`, `hub-dev-gke`,
+   behind Access). All 5 brand site copies + podinfo dev/stage/prod now run on GKE. After: node 1 CPU requests 64%,
+   memory requests 44%; real memory 61% / 72%. Node 2 stays CPU-booked at 95%. Still laptop-only: civic-hub (prod secret
+   missing), hq-backup (setup unfinished), ParkingClub (paused on purpose).
+
 ## Security notes
 - The default Compute Engine service account gets `roles/editor` on the project automatically. GKE nodes will use
   their own minimal service account instead (Lesson 4).
