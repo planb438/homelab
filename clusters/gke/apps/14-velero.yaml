@@ -43,7 +43,7 @@ spec:
             limits: {memory: 512Mi}
           schedules:
             nightly:
-              schedule: "30 7 * * *"    # 07:30 UTC = 2:30 AM Toronto (runs only if nodes are on)
+              schedule: "0 5 * * *"     # 05:00 UTC = midnight Toronto in winter (1 AM in summer); runs only if nodes are on
               useOwnerReferencesInBackup: false
               template:
                 ttl: 720h               # keep 30 days
