@@ -1,0 +1,39 @@
+# Apps on GKE (Lesson 12). Unlike the laptop's 10-workloads (every apps/*/overlays/*), this LISTS what runs here,
+# so nothing lands on GKE by accident (ParkingClub stays out while it is paused).
+# Each entry deploys apps/<app>/gke/<env>: the laptop overlay + a Traefik IngressRoute on *.cloudkanata.ca.
+# Phase A: podinfo dev/stage/prod + the CloudKanata and ACB site copies. Add a line to add an app.
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata:
+  name: workloads-gke
+  namespace: argocd
+spec:
+  goTemplate: true
+  goTemplateOptions: ["missingkey=error"]
+  generators:
+    - list:
+        elements:
+          - {app: podinfo, env: dev}
+          - {app: podinfo, env: stage}
+          - {app: podinfo, env: prod}
+          - {app: site-cloudkanata, env: dev}
+          - {app: site-acb, env: dev}
+  template:
+    metadata:
+      name: '{{.app}}-{{.env}}-gke'
+      annotations:
+        argocd.argoproj.io/sync-wave: "3"
+      finalizers: [resources-finalizer.argocd.argoproj.io]   # removing a line also removes its pods (unlike the laptop)
+    spec:
+      project: default
+      source:
+        repoURL: https://github.com/planb438/homelab.git
+        targetRevision: HEAD
+        path: 'apps/{{.app}}/gke/{{.env}}'
+      destination:
+        server: https://kubernetes.default.svc
+        namespace: '{{.env}}'
+      syncPolicy:
+        automated: {prune: true, selfHeal: true}
+        syncOptions: [CreateNamespace=true]
+        retry: {limit: 5, backoff: {duration: 30s, maxDuration: 5m}}

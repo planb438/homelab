@@ -100,6 +100,14 @@ There is no root user: your Google account owns the project; tools get their own
    hostnames -> `https://traefik.traefik.svc.cluster.local:443` with No TLS Verify + Match SNI to Host, and an
    Access application (your email only) for `argocd-gke` and `grafana-gke`.
 
+12. Apps on GKE, Phase A (code ready, Dec 4): `clusters/gke/apps/20-workloads-gke.yaml` (ApplicationSet with a LIST,
+   so only chosen apps run on GKE; ParkingClub stays out). Each app gets `apps/<app>/gke/<env>/` = the laptop overlay,
+   minus its `*.lab.local` Ingress, plus a Traefik IngressRoute. Same images, same SealedSecrets (shared key), disks
+   on GKE's default `standard-rwo` (the manifests never named a storage class, so nothing to change).
+   Hostnames: `podinfo-{dev,stage,prod}-gke` (public), `ck-dev-gke` and `acb-dev-gke` (lab copies, behind Cloudflare
+   Access). One tunnel route per hostname in the Cloudflare dashboard. Phase B (other sites) only if CPU allows:
+   check `kubectl describe nodes | grep -A6 "Allocated resources"`.
+
 ## Security notes
 - The default Compute Engine service account gets `roles/editor` on the project automatically. GKE nodes will use
   their own minimal service account instead (Lesson 4).

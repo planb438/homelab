@@ -1,0 +1,14 @@
+# GKE version of ../../overlays/prod: same app, but reached through the Cloudflare Tunnel instead of a *.lab.local Ingress.
+# https://podinfo-prod-gke.cloudkanata.ca (public)
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../overlays/prod
+  - ingressroute.yaml
+patches:
+  - patch: |-
+      $patch: delete
+      apiVersion: networking.k8s.io/v1
+      kind: Ingress
+      metadata:
+        name: podinfo
