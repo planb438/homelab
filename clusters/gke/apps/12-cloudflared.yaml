@@ -1,0 +1,23 @@
+# Cloudflare Tunnel connector: dials OUT to Cloudflare, so nothing connects in to the cluster.
+# Needs the sealed tunnel token: bash scripts/seal-cloudflared-token.sh (see docs/gcp.md, Lesson 11).
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: cloudflared
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+  finalizers: [resources-finalizer.argocd.argoproj.io]
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/planb438/homelab.git
+    targetRevision: HEAD
+    path: platform/cloudflared-gke
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: cloudflared
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    syncOptions: [CreateNamespace=true]
+    retry: {limit: 10, backoff: {duration: 30s, maxDuration: 5m}}

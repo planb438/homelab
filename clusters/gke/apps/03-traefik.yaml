@@ -1,0 +1,33 @@
+# Traefik on GKE: internal only (ClusterIP, no Google load balancer, no public IP).
+# Traffic arrives through the Cloudflare Tunnel (12-cloudflared.yaml) and nowhere else.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: traefik
+  namespace: argocd
+  annotations:
+    argocd.argoproj.io/sync-wave: "-1"
+  finalizers: [resources-finalizer.argocd.argoproj.io]
+spec:
+  project: default
+  source:
+    repoURL: https://traefik.github.io/charts
+    chart: traefik
+    targetRevision: 42.4.1   # same as the laptop; Renovate bumps this
+    helm:
+      valuesObject:
+        service:
+          spec:
+            type: ClusterIP   # the laptop uses LoadBalancer (MetalLB); on GKE that would create a paid public LB
+        ingressClass:
+          enabled: true
+          isDefaultClass: true
+        resources:
+          requests: {cpu: 50m, memory: 64Mi}
+          limits: {memory: 192Mi}
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: traefik
+  syncPolicy:
+    automated: {prune: true, selfHeal: true}
+    syncOptions: [CreateNamespace=true, ServerSideApply=true]

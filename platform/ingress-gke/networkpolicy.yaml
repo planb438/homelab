@@ -1,0 +1,16 @@
+# Only cloudflared may reach Traefik. Dataplane V2 (Cilium) enforces this on GKE.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: traefik-from-cloudflared-only
+  namespace: traefik
+spec:
+  podSelector:
+    matchLabels: {app.kubernetes.io/name: traefik}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: cloudflared}
+          podSelector:
+            matchLabels: {app: cloudflared}
