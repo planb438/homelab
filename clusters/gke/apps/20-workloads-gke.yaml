@@ -35,5 +35,7 @@ spec:
         namespace: '{{.env}}'
       syncPolicy:
         automated: {prune: true, selfHeal: true}
-        syncOptions: [CreateNamespace=true]
+        # ServerSideApply: compare only the fields Git sets, so values the API server fills in by itself
+        # (e.g. defaults on ValidatingAdmissionPolicy) no longer show as OutOfSync.
+        syncOptions: [CreateNamespace=true, ServerSideApply=true]
         retry: {limit: 5, backoff: {duration: 30s, maxDuration: 5m}}
