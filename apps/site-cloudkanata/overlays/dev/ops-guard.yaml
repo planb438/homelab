@@ -11,7 +11,7 @@ spec:
       - apiGroups: ["*"]
         apiVersions: ["*"]
         operations: [CREATE, UPDATE, DELETE]
-        resources: ["*", "*/*"]
+        resources: ["*/*"]           # "*/*" = every resource AND subresource; the API rejects "*" next to it
   matchConditions:
     - name: only-the-ops-panel
       expression: "request.userInfo.username == 'system:serviceaccount:dev:ck-sitekit-ops'"
