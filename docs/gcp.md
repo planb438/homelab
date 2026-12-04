@@ -100,7 +100,7 @@ There is no root user: your Google account owns the project; tools get their own
    hostnames -> `https://traefik.traefik.svc.cluster.local:443` with No TLS Verify + Match SNI to Host, and an
    Access application (your email only) for `argocd-gke` and `grafana-gke`.
 
-12. Apps on GKE, Phase A (code ready, Dec 4): `clusters/gke/apps/20-workloads-gke.yaml` (ApplicationSet with a LIST,
+12. Apps on GKE, Phase A (done, Dec 4; verified: podinfo dev/stage/prod and both site copies live, laptop-sealed DB passwords opened on GKE, ops-panel guard proven with kubectl --as: hacker-test and unlabelled t-demo DENIED, labelled t-demo ALLOWED): `clusters/gke/apps/20-workloads-gke.yaml` (ApplicationSet with a LIST,
    so only chosen apps run on GKE; ParkingClub stays out). Each app gets `apps/<app>/gke/<env>/` = the laptop overlay,
    minus its `*.lab.local` Ingress, plus a Traefik IngressRoute. Same images, same SealedSecrets (shared key), disks
    on GKE's default `standard-rwo` (the manifests never named a storage class, so nothing to change).
