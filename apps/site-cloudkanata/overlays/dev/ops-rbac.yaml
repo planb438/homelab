@@ -35,5 +35,5 @@ roleRef:
   name: sitekit-ops
 subjects:
   - kind: ServiceAccount
-    name: sitekit-ops
+    name: ck-sitekit-ops   # final name: kustomize's "ck-" prefix is NOT applied to subjects in another namespace
     namespace: dev
