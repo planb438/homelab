@@ -50,6 +50,8 @@ spec:
             - {name: PGDATABASE, value: sitekit}
             - name: PGPASSWORD
               valueFrom: {secretKeyRef: {name: sitekit-secrets, key: POSTGRES_PASSWORD}}
+          # startupProbe: give the app up to 2 minutes (its database may still be starting) before liveness can restart it
+          startupProbe: {httpGet: {path: /healthz, port: http}, periodSeconds: 5, failureThreshold: 24}
           readinessProbe: {httpGet: {path: /healthz, port: http}, periodSeconds: 10}
           livenessProbe: {httpGet: {path: /healthz, port: http}, periodSeconds: 30, failureThreshold: 4}
           resources:
