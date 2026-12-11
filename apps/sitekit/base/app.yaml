@@ -55,7 +55,7 @@ spec:
           readinessProbe: {httpGet: {path: /healthz, port: http}, periodSeconds: 10}
           livenessProbe: {httpGet: {path: /healthz, port: http}, periodSeconds: 30, failureThreshold: 4}
           resources:
-            requests: {cpu: 50m, memory: 96Mi}
+            requests: {cpu: 25m, memory: 96Mi}   # CPU was 50m; no CPU limit, so it can still burst
             limits: {memory: 256Mi}
           securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}
           volumeMounts: [{name: site, mountPath: /git, readOnly: true}, {name: tmp, mountPath: /tmp}]

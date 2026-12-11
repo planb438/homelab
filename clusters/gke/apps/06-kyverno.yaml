@@ -15,7 +15,23 @@ spec:
     chart: kyverno
     targetRevision: "3.10.*"   # Kyverno 1.20 line (supports Kubernetes 1.34-1.37); patches only
     helm:
-      valuesObject: {}
+      # CPU requests lowered from the chart default 100m to 25m per controller (Dec 2026, overcommit fix).
+      # The whole cluster used ~17% CPU vs 58% requested (Dec 2). No CPU limits are set, so a lower request never slows a pod,
+      # it only reserves less of a node. Memory requests and limits stay at the chart defaults.
+      valuesObject:
+        admissionController:
+          container:
+            resources:
+              requests: {cpu: 25m}
+        backgroundController:
+          resources:
+            requests: {cpu: 25m}
+        cleanupController:
+          resources:
+            requests: {cpu: 25m}
+        reportsController:
+          resources:
+            requests: {cpu: 25m}
   destination:
     server: https://kubernetes.default.svc
     namespace: kyverno

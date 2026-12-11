@@ -110,7 +110,9 @@ There is no root user: your Google account owns the project; tools get their own
 
    Phase B (done, Dec 4): Ask Authority, Ask Canada and hub copies live (`aa-dev-gke`, `ask-dev-gke`, `hub-dev-gke`,
    behind Access). All 5 brand site copies + podinfo dev/stage/prod now run on GKE. After: node 1 CPU requests 64%,
-   memory requests 44%; real memory 61% / 72%. Node 2 stays CPU-booked at 95%. Still laptop-only: civic-hub (prod secret
+   memory requests 44%; real memory 61% / 72%. Node 2 stays CPU-booked at 95%.
+   Capacity follow-up (Dec 11): this pushed the KubeCPUOvercommit / KubeMemoryOvercommit emails (pods could no longer
+   all fit on one node). CPU requests trimmed and the two alerts swapped for 90%-booked alerts; see CHANGELOG 2026-12-11. Still laptop-only: civic-hub (prod secret
    missing), hq-backup (setup unfinished), ParkingClub (paused on purpose).
 
 ## Security notes

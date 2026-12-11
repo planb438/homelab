@@ -4,6 +4,7 @@ Newest first. One line per change that affects what runs or how to use it. Updat
 
 | Date | Change | Where |
 | --- | --- | --- |
+| 2026-12-11 | GKE capacity: CPU requests lowered (Kyverno, Prometheus, Loki, sitekit, podinfo); the two "survive a node loss" alerts swapped for "cluster 90% booked" alerts | clusters/gke/apps, apps/sitekit, apps/podinfo |
 | 2026-11-27 | Security: encryption at rest (secretbox) + API audit log with auto-undo, kube-bench before/after report, Velero-on-S3 bootstrap script | ansible/security.yml, scripts/ |
 | 2026-11-27 | Admin portals: ACB field-service admin, Ask Canada / Ask Authority community Q&A (new aa.dev.lab.local), CloudKanata tenant ops panel with RBAC + admission guard; two-step login for admins | apps/sitekit, apps/site-* |
 | 2026-11-26 | Lab guide added to the repo; PR checklist + docs reminder workflow | docs/, .github/ |
@@ -65,3 +66,8 @@ Newest first. One line per change that affects what runs or how to use it. Updat
 - Lesson 12 Phase B verified: 3 more site copies Synced/Healthy (web pods restart once at start while their database comes up). Capacity after: node 1 CPU requests 64%, memory requests 44%.
 - Restore drill PASSED on GKE (ACB lab DB): table dropped in `dev`, recovered into namespace `drill` from a Velero CSI snapshot. Lesson: label-filtered backups miss controller-made Secrets. Runbook: `docs/restore-drill.md`.
 - Housekeeping (Dec 4): civic-hub `requests` 2.32.3 -> 2.33.0 (closes both Dependabot alerts); sitekit web gets a startupProbe (no more one restart while the DB starts); original GKE demo `podinfo-gke` retired (`clusters/gke/apps/10-podinfo.yaml` and its route removed; dev/stage/prod replace it).
+
+## 2026-12-11 — GKE overcommit alerts
+- Cause: KubeCPUOvercommit and KubeMemoryOvercommit emailed from Dec 3 to Dec 7. They fire when every pod could not fit on the cluster with one node gone. With 2 x e2-standard-2 that means one 2-vCPU node; after Lesson 12 Phase B the pods asked for about 3.0 vCPU (node 1 64%, node 2 95% booked), 1.11 vCPU over, and memory 427 MB over. Real CPU use was much lower (Dec 2: 17% used vs 58% requested).
+- CPU requests lowered (memory unchanged, no CPU limits anywhere, so nothing is slowed): Kyverno 4 controllers 100m -> 25m, Prometheus 200m -> 100m, Loki 100m -> 50m, sitekit web and Postgres 50m -> 25m (all 5 site copies, laptop too), podinfo 20m -> 10m. About 0.74 vCPU freed: roughly 3.0 -> 2.3 vCPU requested, about 60% of the two nodes.
+- `13-monitoring.yaml`: `defaultRules.disabled` turns off the two node-loss alerts; new `LabCPURequestsHigh` / `LabMemoryRequestsHigh` (requests over 90% of both nodes for 15 min) warn before pods go Pending. With a third node the originals can come back.

@@ -51,7 +51,7 @@ spec:
             size: 5Gi
             storageClass: standard-rwo
           resources:
-            requests: {cpu: 100m, memory: 256Mi}
+            requests: {cpu: 50m, memory: 256Mi}   # CPU was 100m (Dec 2026, overcommit fix)
             limits: {memory: 1Gi}
         # other deployment modes off
         backend: {replicas: 0}

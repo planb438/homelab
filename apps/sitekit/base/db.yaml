@@ -45,7 +45,7 @@ spec:
             exec: {command: [pg_isready, -U, sitekit, -d, sitekit]}
             periodSeconds: 10
           resources:
-            requests: {cpu: 50m, memory: 96Mi}
+            requests: {cpu: 25m, memory: 96Mi}   # CPU was 50m; no CPU limit, so it can still burst
             limits: {memory: 256Mi}
           securityContext:
             allowPrivilegeEscalation: false
