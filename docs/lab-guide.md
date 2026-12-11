@@ -532,6 +532,8 @@ Set up once: `bash scripts/setup-alert-email.sh` (asks TO, FROM and a Gmail App 
 | Send a test email | `kubectl -n monitoring exec alertmanager-monitoring-kube-prometheus-alertmanager-0 -c alertmanager -- amtool alert add HomelabTestEmail severity=warning --alertmanager.url=http://localhost:9093` |
 | Check why no email came | `kubectl -n monitoring logs alertmanager-monitoring-kube-prometheus-alertmanager-0 -c alertmanager \| grep -iE "error\|notify"` |
 
+**Capacity alerts on GKE (Dec 11, 2026).** Every pod asks the scheduler to *reserve* some CPU and memory (its `requests`). The stock alerts KubeCPUOvercommit and KubeMemoryOvercommit fire when those reservations would no longer fit if one node died. On a 2-node cluster that means "could the whole lab run on one small node?", and on GKE the answer is no as soon as the site copies run, because GKE's own system pods already reserve roughly a third of the CPU (estimated from the Dec 4 numbers). So on GKE those two are off, and `LabCPURequestsHigh` / `LabMemoryRequestsHigh` warn instead when reservations pass 90% of both nodes, which is when new pods start to stay `Pending`. Reservations are not use: lowering a CPU request never slows a pod here because no pod has a CPU limit. Check both with `kubectl describe nodes | grep -A6 "Allocated resources"` (reserved) and `kubectl top pods -A` (used).
+
 Emails are grouped (one per problem, not fifty), a critical alert hides the matching warnings, and a "RESOLVED" email follows when it clears. The Watchdog alert fires on purpose to prove the pipeline is alive, so it never emails.
 
 **Client version:** "I don't wait for you to tell me the site is down. The cluster emails me first, and the dashboard shows why."

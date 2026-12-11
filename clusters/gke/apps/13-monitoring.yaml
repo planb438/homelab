@@ -26,13 +26,45 @@ spec:
         kubeProxy: {enabled: false}
         coreDns: {enabled: false}
         kubeDns: {enabled: true}
+        # KubeCPUOvercommit / KubeMemoryOvercommit ask "can every pod still fit if one node dies?".
+        # With 2 x e2-standard-2 that means fitting the whole lab on ONE 2-vCPU node, and GKE's own system
+        # pods already ask for roughly a third of the cluster's CPU (estimate). So they fired all the time (Dec 3-7, 2026).
+        # Swapped for LabCPURequestsHigh / LabMemoryRequestsHigh below: warn when requests pass 90% of BOTH nodes,
+        # i.e. when new pods are about to stay Pending. Add a third node and you can turn the originals back on.
+        defaultRules:
+          disabled:
+            KubeCPUOvercommit: true
+            KubeMemoryOvercommit: true
+        additionalPrometheusRulesMap:
+          lab-capacity:
+            groups:
+              - name: lab-capacity
+                rules:
+                  - alert: LabCPURequestsHigh
+                    expr: |
+                      sum(namespace_cpu:kube_pod_container_resource_requests:sum)
+                        / sum(kube_node_status_allocatable{resource="cpu"}) > 0.9
+                    for: 15m
+                    labels: {severity: warning}
+                    annotations:
+                      summary: Pods ask for more than 90% of the cluster's CPU.
+                      description: 'CPU requests are {{ $value | humanizePercentage }} of what the nodes offer. New pods may stay Pending: lower requests, turn something off, or add a node.'
+                  - alert: LabMemoryRequestsHigh
+                    expr: |
+                      sum(namespace_memory:kube_pod_container_resource_requests:sum)
+                        / sum(kube_node_status_allocatable{resource="memory"}) > 0.9
+                    for: 15m
+                    labels: {severity: warning}
+                    annotations:
+                      summary: Pods ask for more than 90% of the cluster's memory.
+                      description: 'Memory requests are {{ $value | humanizePercentage }} of what the nodes offer. New pods may stay Pending: lower requests, turn something off, or add a node.'
         prometheus:
           prometheusSpec:
             retention: 7d
             serviceMonitorSelectorNilUsesHelmValues: false
             podMonitorSelectorNilUsesHelmValues: false
             resources:
-              requests: {cpu: 200m, memory: 1Gi}
+              requests: {cpu: 100m, memory: 1Gi}   # CPU was 200m; real use is far lower (Dec 2026)
               limits: {memory: 2Gi}
             storageSpec:
               volumeClaimTemplate:
