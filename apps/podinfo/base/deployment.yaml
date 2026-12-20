@@ -18,10 +18,16 @@ spec:
           image: ghcr.io/stefanprodan/podinfo:6.7.1
           ports:
             - {name: http, containerPort: 9898}
+          # Readiness trips first (~10s: 5s x 2) so a stuck pod leaves the Service;
+          # liveness is the slower backstop (~60s: 10s x 6) that restarts it.
           readinessProbe:
             httpGet: {path: /readyz, port: http}
+            periodSeconds: 5
+            failureThreshold: 2
           livenessProbe:
             httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+            failureThreshold: 6
           resources:
             requests: {cpu: 20m, memory: 32Mi}
             limits: {memory: 64Mi}
