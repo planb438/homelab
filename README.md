@@ -1,13 +1,13 @@
 # homelab — lab → dev / stage / prod with GitOps
 
-**Last updated: 2026-11-27** · Status: full rebuild from scratch tested Nov 27 2026 (VMs → cluster → hardening → Argo CD → apps) · encryption at rest + audit log + CIS report · Velero nightly to AWS S3, restore tested
+**Last updated: 2026-12-21** · Cloud: the same platform was also tested on **AWS** (kubeadm on EC2) and **Google Cloud** (GKE) on Dec 20, 2026 · Status: full rebuild from scratch tested Nov 27 2026 (VMs → cluster → hardening → Argo CD → apps) · encryption at rest + audit log + CIS report · Velero nightly to AWS S3, restore tested
 
 **Build process:** KVM/libvirt VMs (Terraform) → kubeadm (Ansible) → Argo CD. This is the only supported way to build the lab; the old MicroK8s notes are kept in `docs/microk8s.md` for reference only.
 
 **Docs:** [**Lab guide — every layer explained**](docs/lab-guide.md) · [Changelog](docs/CHANGELOG.md) · [Platform components (what / why / settings / AWS)](docs/components.md) · [Labs](labs/README.md) · [Civic Hub (Ask Canada)](apps/civic-hub/README.md) · [AWS plan](docs/aws.md) · [Windows VM (side tool)](docs/windows-vm.md) · Tracking: Homelab HQ (Google Sheet, CloudKanata Drive)
 
 One laptop, one Kubernetes cluster in VMs, three environments, everything rebuilt from this repo.
-Built so the **same app manifests move to AWS EKS later** — only the cluster layer changes.
+Built so the **same app manifests run on AWS or Google Cloud** — only the cluster layer changes.
 
 ```
 Host (Ubuntu desktop, i5-8265U 4c/8t, 18 GB RAM)
@@ -104,8 +104,8 @@ The cloud side moved from AWS to Google Cloud: one zonal GKE Standard cluster in
 The laptop lab stays for control-plane and CKS practice. GKE's free tier covers one zonal cluster's management fee;
 switch the cluster off by scaling its spot node pool to 0.
 
-## Moving to AWS later
-See `docs/aws.md`. Keep `apps/` and `policies/` as they are; add `clusters/eks` and `infra/aws`
+## AWS (also supported)
+AWS is still supported alongside Google Cloud. See `docs/aws.md`. Keep `apps/` and `policies/` as they are; add `clusters/eks` and `infra/aws`
 (reuse your `EKS-Terraform-Lab` modules: VPC, EKS, IRSA, EBS CSI).
 
 ## Related repos
@@ -181,6 +181,8 @@ and thanks to this repo, moving it there is a new `clusters/eks` folder, not a r
 ## Changelog
 | Date | Change |
 |---|---|
+| 2026-12-21 | README refreshed: lab now runs on bare metal, AWS and Google Cloud |
+| 2026-12-20 | Same platform tested end to end on AWS (3 nodes, audit log, etcd encryption, IMDSv2) and GKE (private spot nodes), both torn down cleanly |
 | 2026-12-02 | Google Cloud lab started: project `ck-lab-planb438`, Terraform service account (impersonation), `infra/gcp/` bootstrap + network, `docs/gcp.md` |
 | 2026-11-30 | Monitoring on: Prometheus, Grafana, Alertmanager email alerts (Gmail), test email delivered |
 | 2026-11-28 | Falco runtime security on all nodes (modern eBPF, JSON alerts, `scripts/falco-test.sh`) |
